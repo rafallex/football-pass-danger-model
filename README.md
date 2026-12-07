@@ -7,7 +7,7 @@ Coursework for **Mathematical Modelling of Football** (1RT001), period 1 of the 
 Three assignments, each in its own folder. Data files are kept out of the repo (see `.gitignore`) — grab the event JSON from the [StatsBomb Open Data repository](https://github.com/statsbomb/open-data) and point the notebooks/script at it.
 
 ```
-modelling-football-1RT001/
+football-pass-danger-model/
 ├── a1-pitch-exploration/
 │   └── pitch_exploration.ipynb     # load competitions.json, see what data is available
 ├── a2-xDA-pass-danger/             # main work: the xDA-P pass-danger model
@@ -38,7 +38,7 @@ So against a 6.6% base rate the model reaches 0.39 average precision — roughly
 
 ![Precision–recall, Premier League test set](a2-xDA-pass-danger/outputs/pl_pr_curve_GBoost.png)
 
-A player's pass-danger score is then the mean predicted shot-probability over their passes. I trained on the Premier League 2015/16 and scored four other leagues with the same model. La Liga lands where you would hope — the 2017/18 Barcelona front line at the top:
+A player's pass-danger score is then the mean predicted shot-probability over their passes. I trained on the Premier League 2015/16 and scored four other leagues with the same model. The notebook in this repo covers the Premier League part only; the code that scored the other leagues is not included yet, so their charts and CSVs in `outputs/` are kept as results rather than something you can regenerate from here. La Liga lands where you would hope — the 2017/18 Barcelona front line at the top:
 
 ![La Liga 2017/18, top 10 by pass danger](a2-xDA-pass-danger/outputs/laliga_top10_pass_danger_min150.png)
 
@@ -75,7 +75,7 @@ Dependencies: `numpy`, `pandas`, `scikit-learn`, `matplotlib`, and `mplsoccer` f
 
 `hypothesis_testing.ipynb` looks at one player's off-ball runs that end in the final third, using circular statistics. For each run I take the start→end vector and its angle, then summarise the set: the circular mean gives an average run direction and the circular variance (1 − mean resultant length) measures how consistent that direction is. The runs and an average-direction arrow are drawn on a pitch with `mplsoccer`.
 
-Worked example, Phil Foden from one Champions League final (805 tracked runs, 210 after filtering to his forward in-possession runs):
+Worked example, Phil Foden from one Champions League final (805 tracked runs in the match, 210 after filtering to forward in-possession runs; 19 of those are Foden's):
 
 - **13 runs** ending in the final third (end_x ≥ 66.7 on a 0–100 pitch)
 - mean direction **−3.47°** (almost straight towards goal)
