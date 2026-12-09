@@ -1,10 +1,14 @@
-# Mathematical Modelling of Football (1RT001)
+# Football pass-danger model
 
-Building a pass-danger model from raw football event data: which players, with the ball at their feet, most often set up a shot in the next ten seconds.
+**A gradient-boosting model that scores every pass by the chance of a shot within ten seconds: ROC-AUC 0.872 and average precision 0.390 (against a 6.6% base rate) on held-out Premier League passes, then used to rank passers in five leagues.**
 
-Coursework for **Mathematical Modelling of Football** (1RT001), period 1 of the M.Sc. in Image Analysis and Machine Learning at Uppsala University. The course applies statistics and machine learning to football event data, mostly from StatsBomb's open data.
+Trained on StatsBomb's open event data for the Premier League 2015/16 and applied unchanged to La Liga, the Bundesliga, Serie A and Ligue 1. In La Liga 2017/18 the top three are Dembélé, Messi and Suárez. A separate notebook uses circular statistics to describe one player's off-ball runs.
 
-Three assignments, each in its own folder. Data files are kept out of the repo (see `.gitignore`) — grab the event JSON from the [StatsBomb Open Data repository](https://github.com/statsbomb/open-data) and point the notebooks/script at it.
+![La Liga 2017/18, top 10 by pass danger](a2-xDA-pass-danger/outputs/laliga_top10_pass_danger_min150.png)
+
+## Repository
+
+Coursework for **Mathematical Modelling of Football** (1RT001) in the M.Sc. in Image Analysis and Machine Learning at Uppsala University. There are three assignments, each in its own folder. Data files are kept out of the repo (see `.gitignore`). Get the event JSON from the [StatsBomb Open Data repository](https://github.com/statsbomb/open-data) and point the notebooks and script at it.
 
 ```
 football-pass-danger-model/
@@ -38,9 +42,7 @@ So against a 6.6% base rate the model reaches 0.39 average precision — roughly
 
 ![Precision–recall, Premier League test set](a2-xDA-pass-danger/outputs/pl_pr_curve_GBoost.png)
 
-A player's pass-danger score is then the mean predicted shot-probability over their passes. I trained on the Premier League 2015/16 and scored four other leagues with the same model. The notebook in this repo covers the Premier League part only; the code that scored the other leagues is not included yet, so their charts and CSVs in `outputs/` are kept as results rather than something you can regenerate from here. La Liga lands where you would hope — the 2017/18 Barcelona front line at the top:
-
-![La Liga 2017/18, top 10 by pass danger](a2-xDA-pass-danger/outputs/laliga_top10_pass_danger_min150.png)
+A player's pass-danger score is then the mean predicted shot-probability over their passes. I trained on the Premier League 2015/16 and scored four other leagues with the same model. The notebook in this repo covers the Premier League part only; the code that scored the other leagues is not included yet, so their charts and CSVs in `outputs/` are kept as results rather than something you can regenerate from here. La Liga lands where you would hope, with the 2017/18 Barcelona front line at the top (chart above).
 
 Top of each league (≥150 passes, mean predicted P(shot within 10s)):
 
